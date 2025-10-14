@@ -1,0 +1,94 @@
+/* --- Global Styles --- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A more modern font */
+  background-color: #f4f7f6; /* Light background */
+  min-height: 100%;
+
+}
+
+/* --- Title Animation --- */
+@keyframes pulseGlow {
+  0% {
+    color: #333; /* Dark initial color */
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    color: #007bff; /* Vibrant pulse color */
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.7); /* Subtle glow */
+  }
+  100% {
+    color: #333;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  /* Apply the animation */
+  animation: pulseGlow 5s infinite ease-in-out;
+  letter-spacing: 1px;
+}
+
+/* --- Message Grid & Cards --- */
+.messages-grid {
+  display: grid; /* Switched to grid for better control */
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.message-card {
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Smooth hover transition */
+  color: #fff; /* White text for better contrast on platform colors */
+  overflow: hidden; /* Contains any moving parts */
+}
+
+/* --- Hover Effect (Subtle Font Animation) --- */
+/* Scale the card and apply a mild effect to the text on hover */
+.message-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.message-card h3 {
+  font-size: 1.1em;
+  margin-top: 0;
+  margin-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 5px;
+}
+
+.message-card p {
+  margin: 5px 0;
+}
+
+/* --- Platform Colors (Updated for better contrast) --- */
+.message-card.discord {
+  background-color: #5865f2; /* Updated Discord primary color */
+}
+
+.message-card.telegram {
+  background-color: #2aabee; /* Updated Telegram primary color */
+}
+
+/* Assuming platforms like 'slack' and 'gemini' might also be used */
+.message-card.slack {
+    background-color: #e01e5a; /* Slack primary color */
+}
+
+.message-card.gemini {
+    background-color: #4285f4; /* A shade of Google blue */
+}
+
+/* --- Placeholder for No Messages --- */
+.container > p {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+}
